@@ -149,3 +149,7 @@ a {
   background: var(--portfolio-accent);
   color: white;
 }
+  ::view-transition-old(root), ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
