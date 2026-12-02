@@ -1,5 +1,6 @@
 import LiquidEther from './LiquidEther.jsx'
 import type { Theme } from '@/components/theme-context'
+import { HyperText } from '@/components/ui/hyper-text'
 
 type HeroProps = {
   theme: Theme
@@ -18,6 +19,33 @@ export function Hero({ theme }: HeroProps) {
           autoIntensity={1.8}
           resolution={0.45}
         />
+      </div>
+
+      <div className="hero-content">
+        <div className="hero-copy">
+          <p className="hero-intro">
+            <span className="hero-intro-mark" aria-hidden="true" />
+            BUILDING FOR THE WEB
+          </p>
+          <HyperText
+            as="h1"
+            className="hero-name"
+            duration={1100}
+            delay={250}
+            animateOnHover={false}
+          >
+            ChinGiz
+          </HyperText>
+          <p className="hero-role">Full-Stack Developer</p>
+          <p className="hero-description">
+            I build polished web experiences and the systems behind them — from
+            thoughtful interfaces to reliable backend services.
+          </p>
+        </div>
+
+        <figure className="hero-portrait">
+          <img src="/avatar.avif" alt="ChinGiz" fetchPriority="high" />
+        </figure>
       </div>
     </main>
   )
