@@ -1,5 +1,5 @@
 declare module '*.jsx' {
-  import type { ComponentType, CSSProperties, ReactNode } from 'react'
+  import type { ComponentType, CSSProperties, ReactNode, RefObject } from 'react'
 
   type ReactBitsLogo = {
     src?: string
@@ -22,7 +22,49 @@ declare module '*.jsx' {
     alt?: string
   }
 
+  type ReactBitsDockItem = {
+    icon?: ReactNode
+    label?: string
+    active?: boolean
+    onClick?: () => void
+    separator?: boolean
+    className?: string
+  }
+
   interface ReactBitsProps {
+    label?: string
+    fromFontVariationSettings?: string
+    toFontVariationSettings?: string
+    containerRef?: RefObject<HTMLElement | null>
+    radius?: number
+    falloff?: 'linear' | 'exponential' | 'gaussian'
+    smoothing?: number
+    horizonColor?: string
+    waveColor?: string
+    crestColor?: string
+    backgroundColor?: string
+    amplitude?: number
+    waveScale?: number
+    waveRatio?: number
+    swell?: number
+    turbulence?: number
+    tilt?: number
+    zoom?: number
+    height?: number
+    fogDepth?: number
+    relief?: number
+    lightAngle?: number
+    sheen?: number
+    brightness?: number
+    opacity?: number
+    grain?: number | boolean
+    quality?: 'low' | 'medium' | 'high'
+    mouseInteraction?: boolean
+    parallaxStrength?: number
+    mouseStrength?: number
+    swellOnClick?: boolean
+    paused?: boolean
+    intro?: boolean
     colors?: string | string[]
     lightMode?: boolean
     intensity?: number
@@ -75,7 +117,11 @@ declare module '*.jsx' {
     loopDelay?: number
     focusOnHover?: boolean
     fromColor?: string
-    items?: ReactBitsGalleryItem[]
+    toColor?: string
+    scale?: number
+    lift?: number
+    idleWave?: boolean
+    items?: ReactBitsGalleryItem[] | ReactBitsDockItem[]
     textColor?: string
     font?: string
     fontUrl?: string
@@ -96,6 +142,22 @@ declare module '*.jsx' {
     onActiveChange?: (index: number) => void
     dpr?: number
     'aria-label'?: string
+    ariaLabel?: string
+    position?: 'bottom' | 'top' | 'left' | 'right'
+    theme?: 'dark' | 'light'
+    baseItemSize?: number
+    magnification?: number
+    panelHeight?: number
+    roundness?: number
+    spring?: { mass?: number; stiffness?: number; damping?: number }
+    bounce?: boolean
+    autoHide?: boolean
+    tiles?: boolean
+    showLabels?: boolean
+    showIndicators?: boolean
+    showBadges?: boolean
+    badgeColor?: string
+    accentColor?: string
     className?: string
     style?: CSSProperties
   }

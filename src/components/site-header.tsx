@@ -25,7 +25,6 @@ export function SiteHeader({ theme, onToggleTheme }: SiteHeaderProps) {
   return (
     <header className="site-header">
       <a className="brand" href="#home" aria-label="ChinGiz, home">
-        <img className="brand-logo" src="/logo.png" alt="" />
         <WarpText
           className="brand-name"
           text="ChinGiz"
