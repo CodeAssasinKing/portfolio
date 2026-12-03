@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowUp, CodeXml, FolderKanban, House } from 'lucide-react'
+import { ArrowUp, CodeXml, FolderKanban, House, PanelBottom } from 'lucide-react'
 import type { Theme } from '@/components/theme-context'
 import Dock from './Dock.jsx'
 
@@ -8,6 +8,7 @@ const sections = [
   { id: 'home', label: 'Home', icon: <House aria-hidden="true" size={22} strokeWidth={1.8} /> },
   { id: 'skills', label: 'Skills', icon: <CodeXml aria-hidden="true" size={22} strokeWidth={1.8} /> },
   { id: 'projects', label: 'Projects', icon: <FolderKanban aria-hidden="true" size={22} strokeWidth={1.8} /> },
+  { id: 'footer', label: 'Footer', icon: <PanelBottom aria-hidden="true" size={22} strokeWidth={1.8} /> },
 ] as const
 
 type SiteDockProps = {

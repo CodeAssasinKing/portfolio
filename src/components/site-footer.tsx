@@ -17,7 +17,7 @@ export function SiteFooter({ theme }: { theme: Theme }) {
   const lightMode = theme === 'light'
 
   return (
-    <footer className="page-footer">
+    <footer id="footer" className="page-footer">
       <div className="page-footer-background" aria-hidden="true">
         <GradientWaves
           horizonColor={lightMode ? '#C4B5FD' : '#312E81'}
