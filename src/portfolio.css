@@ -702,7 +702,14 @@
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 38%, color-mix(in oklch, var(--background) 26%, transparent));
+  background:
+    radial-gradient(ellipse at center, transparent 38%, color-mix(in oklch, var(--background) 26%, transparent)),
+    linear-gradient(
+      180deg,
+      transparent 76%,
+      color-mix(in oklch, var(--background) 56%, transparent) 92%,
+      var(--background) 100%
+    );
   content: '';
   pointer-events: none;
 }
@@ -1079,5 +1086,198 @@
 
   .hero-copy .hero-name {
     font-size: clamp(3.75rem, 15vw, 4.25rem);
+  }
+}
+
+.skills-section {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  min-height: clamp(620px, 78svh, 820px);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(88px, 11vw, 144px) 24px clamp(88px, 10vw, 132px);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--portfolio-accent) 4%, var(--background)),
+    var(--background) 220px
+  );
+}
+
+.skills-section::before {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(84%, 1120px);
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklch, var(--portfolio-accent) 16%, transparent) 18%,
+    color-mix(in oklch, var(--portfolio-accent) 74%, white) 50%,
+    color-mix(in oklch, var(--portfolio-accent) 16%, transparent) 82%,
+    transparent
+  );
+  box-shadow: 0 0 18px color-mix(in oklch, var(--portfolio-accent) 54%, transparent);
+  content: '';
+  transform: translateX(-50%);
+}
+
+.skills-section::after {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(72vw, 760px);
+  height: 170px;
+  background: radial-gradient(
+    ellipse at top,
+    color-mix(in oklch, var(--portfolio-accent) 15%, transparent),
+    transparent 72%
+  );
+  content: '';
+  filter: blur(18px);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.skills-grid {
+  z-index: -1;
+  opacity: 0.42;
+  stroke: color-mix(in oklch, var(--foreground) 14%, transparent) !important;
+  mask-image: radial-gradient(ellipse at center, #000 8%, transparent 76%);
+}
+
+.skills-content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 1180px);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.skills-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  margin: 0 0 18px;
+  color: var(--muted-foreground);
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.18em;
+}
+
+.skills-eyebrow-mark {
+  width: 22px;
+  height: 1px;
+  background: var(--portfolio-accent);
+  box-shadow: 0 0 12px color-mix(in oklch, var(--portfolio-accent) 70%, transparent);
+}
+
+.skills-heading {
+  position: relative;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding: 0 20px;
+  color: var(--foreground);
+  font-size: clamp(2.4rem, 6.2vw, 5rem);
+  font-weight: 750;
+  letter-spacing: -0.075em;
+  line-height: 1.04;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.skills-heading-text {
+  justify-content: center;
+  margin: 0;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  font-size: clamp(2.4rem, 6.2vw, 5rem);
+}
+
+.skills-morphing-text {
+  height: clamp(4rem, 8vw, 6rem);
+  max-width: 100%;
+  margin-top: clamp(24px, 3.5vw, 40px);
+  color: var(--portfolio-accent);
+  font-size: clamp(2.2rem, 5.4vw, 4.8rem);
+  font-weight: 750;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.skills-logo-frame {
+  position: relative;
+  width: 100%;
+  height: clamp(180px, 22vw, 240px);
+  overflow: hidden;
+  margin: clamp(40px, 5vw, 62px) auto 0;
+  border: 1px solid color-mix(in oklch, var(--foreground) 12%, transparent);
+  border-radius: 14px;
+  background: color-mix(in oklch, var(--background) 94%, var(--foreground));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 6%),
+    0 22px 70px rgb(0 0 0 / 10%);
+}
+
+.skills-logo-loop {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  color: var(--foreground);
+}
+
+.skills-logo-loop .logoloop__content {
+  padding: 8px;
+  border-radius: 10px;
+  color: color-mix(in oklch, var(--foreground) 88%, transparent);
+  transition: color 240ms ease;
+}
+
+.skills-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin: 30px 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.82rem;
+  letter-spacing: 0.01em;
+}
+
+.skills-more span {
+  color: var(--portfolio-accent);
+  font-size: 1rem;
+  text-shadow: 0 0 12px color-mix(in oklch, var(--portfolio-accent) 70%, transparent);
+}
+
+@media (max-width: 480px) {
+  .skills-section {
+    min-height: 600px;
+    padding-inline: 12px;
+  }
+
+  .skills-heading {
+    font-size: clamp(2rem, 9vw, 2.7rem);
+  }
+
+  .skills-morphing-text {
+    height: 3rem;
+    margin-top: 22px;
+    font-size: clamp(1.7rem, 8.5vw, 2.5rem);
+  }
+
+  .skills-logo-frame {
+    height: 180px;
+    margin-top: 34px;
+  }
+
+  .skills-more {
+    margin-top: 24px;
+    font-size: 0.75rem;
   }
 }

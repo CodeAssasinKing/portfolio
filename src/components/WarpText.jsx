@@ -653,7 +653,6 @@ const WarpText = ({
           if (texture?.texture) gl.deleteTexture(texture.texture);
           geometry?.remove?.();
           program?.remove?.();
-          gl.getExtension('WEBGL_lose_context')?.loseContext();
         } catch (error) {
           void error;
         }

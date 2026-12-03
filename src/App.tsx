@@ -1,6 +1,7 @@
 import { useTheme } from '@/hooks/use-theme'
 import { Hero } from '@/components/hero'
 import { SiteHeader } from '@/components/site-header'
+import { SkillsSection } from '@/components/skills-section'
 import './portfolio.css'
 
 function App() {
@@ -10,6 +11,7 @@ function App() {
     <div className="portfolio-page">
       <SiteHeader theme={theme} onToggleTheme={toggleTheme} />
       <Hero theme={theme} />
+      <SkillsSection />
     </div>
   )
 }
