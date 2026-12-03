@@ -15,6 +15,13 @@ declare module '*.jsx' {
     hoverColor?: string
   }
 
+  type ReactBitsGalleryItem = {
+    image: string
+    text?: string
+    description?: string
+    alt?: string
+  }
+
   interface ReactBitsProps {
     colors?: string | string[]
     lightMode?: boolean
@@ -68,6 +75,27 @@ declare module '*.jsx' {
     loopDelay?: number
     focusOnHover?: boolean
     fromColor?: string
+    items?: ReactBitsGalleryItem[]
+    textColor?: string
+    font?: string
+    fontUrl?: string
+    scrollSpeed?: number
+    scrollEase?: number
+    itemSize?: number
+    itemAspect?: number
+    borderRadius?: number
+    wave?: number
+    fadeEdges?: number
+    shadow?: number
+    grayscale?: boolean
+    showTitles?: boolean
+    snap?: boolean
+    autoScroll?: number
+    openOnClick?: boolean
+    onItemClick?: (item: ReactBitsGalleryItem, index: number) => void
+    onActiveChange?: (index: number) => void
+    dpr?: number
+    'aria-label'?: string
     className?: string
     style?: CSSProperties
   }

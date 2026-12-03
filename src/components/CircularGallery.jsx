@@ -636,8 +636,7 @@ const CircularGallery = ({
         });
       }
       pool.forEach(entry => {
-        if (used.has(entry)) return;
-        if (entry.el.style.opacity !== '0') entry.el.style.opacity = '0';
+        if (!used.has(entry) && entry.el.style.opacity !== '0') entry.el.style.opacity = '0';
       });
       const top = view.height / 2 - (metrics.openY - metrics.openH / 2) + metrics.titleSpace + 4;
       caption.style.transform = `translate(-50%, ${top}px)`;
